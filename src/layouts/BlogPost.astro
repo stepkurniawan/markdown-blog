@@ -11,70 +11,32 @@ type Props = CollectionEntry<'blog'>['data'];
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
+		<BaseHead title={title} description={description} image={heroImage} />
 	</head>
-
 	<body>
 		<Header />
-		<main>
+		<main class="bookworm-container">
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
+				<header class="article-heading">
+					<h1>{title}</h1>
+					<div class="metadata">
+						<FormattedDate date={pubDate} />
+						{updatedDate && <span>Last updated on <FormattedDate date={updatedDate} /></span>}
 					</div>
+				</header>
+				{heroImage && (
+					<Image
+						class="article-cover"
+						src={heroImage}
+						width={Math.min(heroImage.width, 1000)}
+						alt=""
+						loading="eager"
+					/>
+				)}
+				<div class="article-content">
 					<slot />
 				</div>
 			</article>
@@ -82,3 +44,54 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.article-heading,
+	.article-content {
+		width: min(100%, 46rem);
+		margin-inline: auto;
+	}
+	.article-heading {
+		margin-block-end: 2rem;
+		text-align: center;
+	}
+	.metadata {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 1.5rem;
+		margin-block-start: 1rem;
+	}
+	.article-cover {
+		display: block;
+		width: 100%;
+		border-radius: var(--cover-radius);
+		margin-block-end: 2rem;
+	}
+	.article-content {
+		color: rgb(var(--gray-dark));
+	}
+	.article-content :global(blockquote) {
+		margin-block: 1.5rem;
+		padding: 0.75rem 1.5rem;
+		background: var(--theme-light);
+		border-radius: var(--cover-radius);
+	}
+	.article-content :global(blockquote p) {
+		margin-block: 0;
+	}
+	.article-content :global(table) {
+		display: block;
+		overflow-x: auto;
+		border-collapse: collapse;
+	}
+	.article-content :global(th),
+	.article-content :global(td) {
+		border-bottom: 1px solid rgb(var(--gray-light));
+		padding: 0.75rem 1rem;
+		text-align: left;
+	}
+	.article-content :global(thead) {
+		background: var(--theme-light);
+	}
+</style>
