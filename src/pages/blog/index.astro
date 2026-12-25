@@ -44,7 +44,7 @@ const posts = (await getCollection('blog')).sort(
 				width: 100%;
 			}
 			ul li:first-child .title {
-				font-size: 2.369rem;
+				font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
 			}
 			ul li img {
 				margin-bottom: 0.5rem;
@@ -56,7 +56,6 @@ const posts = (await getCollection('blog')).sort(
 			.title {
 				margin: 0;
 				color: rgb(var(--black));
-				line-height: 1;
 			}
 			.date {
 				margin: 0;
@@ -79,9 +78,6 @@ const posts = (await getCollection('blog')).sort(
 				}
 				ul li:first-child {
 					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
 				}
 			}
 		</style>
