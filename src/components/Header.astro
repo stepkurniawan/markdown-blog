@@ -5,9 +5,9 @@ import HeaderLink from './HeaderLink.astro';
 
 <header>
 	<nav>
-		<h2>
-			<a href="/">{SITE_TITLE}</a>
-		</h2>
+		<a class="brand" href="/">
+			<img src="/site-logo.png" alt={`${SITE_TITLE} home`} width="1568" height="1568" />
+		</a>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
@@ -50,14 +50,25 @@ import HeaderLink from './HeaderLink.astro';
 		background: white;
 		border-bottom: 1px solid rgb(var(--gray-light));
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
+	nav .brand {
+		position: relative;
+		display: block;
+		flex: none;
+		width: 60px;
+		height: 42px;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
 	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
+	.brand img {
+		/* Crop the white margins in the square source image. */
+		position: absolute;
+		top: -8px;
+		left: -5px;
+		width: 69px;
+		max-width: none;
+		height: auto;
+		border-radius: 0;
 	}
 	nav {
 		max-width: 936px;
