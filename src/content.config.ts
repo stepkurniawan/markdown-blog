@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const blog = defineCollection({
 	// Load Markdown and MDX files in the `src/content/blog/` directory.
-	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+	loader: glob({ base: './src/content/blog', pattern: ['**/*.{md,mdx}', '!home.md'] }),
 	// Type-check frontmatter using a schema
 	schema: ({ image }) =>
 		z.object({
@@ -17,4 +17,9 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+// The vault workflow syncs the homepage alongside posts in the same folder.
+const home = defineCollection({
+	loader: glob({ base: './src/content/blog', pattern: 'home.md' }),
+});
+
+export const collections = { blog, home };

@@ -12,7 +12,7 @@
  * _BLOG/PUBLISHED/ into website/src/content/blog/.
  *
  * Assumptions:
- * - Your Astro blog routes use `/blog/${post.id}/` (the usual blog starter).
+ * - The root home.md goes to /, and posts go to `/blog/${post.id}/`.
  * - Article filenames determine Astro IDs (e.g. "My Post.md" -> "my-post").
  * - All image files referenced by embeds are inside the published directory.
  * - Slugs explicitly overridden in Markdown frontmatter are not supported.
@@ -144,14 +144,14 @@ function collectHeadingIds(text) {
 function buildIndex(fileList) {
   const notes = [];
   const images = [];
-  const slugs = new Map();
+  const routes = new Map();
   for (const file of fileList) {
     const relative = slash(path.relative(postsRoot, file));
     if (path.extname(file).toLowerCase() === '.md') {
-      const slug = articleSlug(relative);
-      if (slugs.has(slug)) throw new Error(`Two posts use the same URL /blog/${slug}/: ${relative} and ${slugs.get(slug)}`);
-      slugs.set(slug, relative);
-      notes.push({ file, relative, slug, stem: path.basename(relative, '.md') });
+      const url = relative === 'home.md' ? '/' : `${BLOG_URL_PREFIX}${articleSlug(relative)}/`;
+      if (routes.has(url)) throw new Error(`Two notes use the same URL ${url}: ${relative} and ${routes.get(url)}`);
+      routes.set(url, relative);
+      notes.push({ file, relative, url, stem: path.basename(relative, '.md') });
     } else if (IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase())) {
       images.push({ file, relative, name: path.basename(file) });
     }
@@ -229,7 +229,7 @@ function parseLink(raw, current, index, noteByFile) {
     anchor = `#${encodeURI(headings.get(key(headingName)))}`;
   }
   const linkText = customText || headingName || path.posix.basename(target.stem);
-  const url = `${BLOG_URL_PREFIX}${target.slug}/${anchor}`;
+  const url = `${target.url}${anchor}`;
   return `[${markdownEscape(linkText)}](${url})`;
 }
 

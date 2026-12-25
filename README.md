@@ -1,5 +1,13 @@
 # Astro Starter Kit: Blog
 
+## Editing the site
+
+- **Homepage** — Edit `_blog/PUBLISHED/home.md` in StipsidianVault. The Markdown body appears at `/` and can contain your bio and CV. Homepage frontmatter is optional.
+- **Blog posts** — Edit the other Markdown files in `_blog/PUBLISHED/` in StipsidianVault. Each post needs `title`, `description`, and `pubDate` in its frontmatter.
+- **Site settings** — Edit the title and description in `src/consts.ts` and the site URL in `astro.config.mjs` in this repo.
+
+The vault's **Publish Obsidian Blog** workflow syncs the published notes to `src/content/blog/`. For a local preview of an unpublished homepage edit, copy the note to `src/content/blog/home.md` and run the wikilink converter if the note uses Obsidian links.
+
 ```sh
 npm create astro@latest -- --template blog
 ```
