@@ -1,5 +1,5 @@
 ---
-title: Creating a Blog with Astro
+title: Finally a blog !
 description: How I publish Obsidian notes with Astro, GitHub Actions, and Cloudflare Workers.
 pubDate: "2026-11-12"
 ---
@@ -339,4 +339,3 @@ jobs:
 2. Select `markdown-blog`
 3. Settings > Domains & Routes > Add > Custom Domain
 4. enter the hostname
-
