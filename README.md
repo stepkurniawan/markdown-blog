@@ -1,71 +1,38 @@
-# Astro Starter Kit: Blog
+# Stephen Blog
 
-## Editing the site
+The [blog](https://stephenkurniawan.com) is built with Astro. The Obsidian vault is the source for the homepage, posts, and their attachments. GitHub Actions syncs that content to this repository, and Cloudflare Workers builds and deploys the site from `main`.
 
-- **Homepage** — Edit `_blog/PUBLISHED/home.md` in StipsidianVault. The Markdown body appears at `/` and can contain your bio and CV. Homepage frontmatter is optional.
-- **Blog posts** — Edit the other Markdown files in `_blog/PUBLISHED/` in StipsidianVault. Each post needs `title`, `description`, and `pubDate` in its frontmatter.
-- **Site settings** — Edit the title and description in `src/consts.ts` and the site URL in `astro.config.mjs` in this repo.
+## Publish from Obsidian
 
-The vault's **Publish Obsidian Blog** workflow syncs the published notes to `src/content/blog/`. For a local preview of an unpublished homepage edit, copy the note to `src/content/blog/home.md` and run the wikilink converter if the note uses Obsidian links.
+1. Draft posts in `_blog/drafts/` in the vault. Add `title`, `description`, and `pubDate` to the frontmatter. Use `updatedDate` for a revision date and `heroImage` for an optional cover.
+2. Move ready posts into `_blog/PUBLISHED/`. Put shared public images in `_blog/attachment/`. Edit `_blog/PUBLISHED/home.md` to update the homepage.
+3. Commit and sync the vault to GitHub. The **Publish Obsidian Blog** workflow runs daily at 07:17 Europe/Berlin. To publish sooner, run it from the vault repository's Actions tab or run the following from the vault root with an authenticated GitHub CLI.
+
+   ```sh
+   node scripts/publish-blog.mjs
+   ```
+
+   Add `--dry-run` to check that local published content matches GitHub without dispatching the workflow.
+
+## How the sync works
+
+The vault's `.github/workflows/publish-blog.yml` uses `BLOG_REPO_TOKEN` to access this repository. It selects the Macmini runner when the runner is online and idle, and otherwise uses GitHub-hosted Ubuntu. The runner check uses `RUNNER_STATUS_TOKEN`.
+
+The workflow mirrors Markdown and supported images into `src/content/blog/`. Deleting a published file in the vault removes it from the site on the next sync. The workflow rejects symlinks and runs [the wikilink converter](scripts/convert-wikilinks.mjs) before comparing the result with the existing content.
+
+When the result changes, the workflow installs dependencies and builds the Astro site before pushing the generated content to `main`. Cloudflare builds the site and serves `dist/` as Worker assets, as configured in [wrangler.jsonc](wrangler.jsonc). If an update is missing, check the vault workflow run first, then check the Cloudflare deployment for the resulting commit.
+
+## Develop the site locally
+
+Use the Node.js version required by [package.json](package.json).
 
 ```sh
-npm create astro@latest -- --template blog
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Run `npm run build` to validate a production build and `npm run preview` to preview it. Edit published content in the vault so it survives the next sync. Edit the site title and description in [src/consts.ts](src/consts.ts), the public URL in [astro.config.mjs](astro.config.mjs), and the site logo in [public/site-logo.png](public/site-logo.png).
 
-Features:
+## Credits
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+The site uses styles adapted from [Bear Blog](https://github.com/HermanMartinus/bearblog/) and Themefisher's Bookworm Light. See the [Bookworm Light license](LICENSE-Bookworm-Light).
