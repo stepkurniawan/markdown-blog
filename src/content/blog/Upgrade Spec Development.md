@@ -54,7 +54,7 @@ after using it intensively for 2 months for my meowtivation app development...
 - It doesnt work well with design, sometimes I have to vibe with the agent and tell it what I want. 
 # deeplearning.ai SDD
 [samples github](https://github.com/https-deeplearning-ai/sc-spec-driven-development-files)
-My note about spec driven development: Spec Driven Driven Development
+My note about spec driven development: [Spec Driven Driven Development](/unpublished-note/)
 
 - `specs\`
 	- `constitution\`
