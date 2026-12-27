@@ -20,6 +20,8 @@ I always have a side project or two, and I'd share them here, especially about t
 
 ### DevOps Engineer · Funk Gruppe GmbH
 
+![Funk Gruppe logo](./attachment/work-funk-gruppe-logo.png)
+
 - Expanded Azure infrastructure and rewrote Terraform infrastructure-as-code (IaC) modules to bring an internal AI search platform to production.
 - Migrated production running applications without downtime.
 
