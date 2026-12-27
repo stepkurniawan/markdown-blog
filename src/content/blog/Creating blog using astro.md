@@ -1,7 +1,9 @@
 ---
 title: Finally a blog !
 description: How I publish Obsidian notes with Astro, GitHub Actions, and Cloudflare Workers.
-pubDate: "2026-11-12"
+pubDate: 2026-11-12
+tags:
+  - project
 ---
 
 # Architecture
@@ -81,7 +83,8 @@ And then sync:
 use cloudflare wranglers
 
 1. create `wrangler.jsonc` file in the root folder of the blog
-2. ```
+2. 
+```
 {
   "name": "my-astro-blog",
   "compatibility_date": "2026-11-12",
@@ -89,7 +92,7 @@ use cloudflare wranglers
     "directory": "./dist"
   }
 }
- ```
+```
 3. Install wrangler
 ```
 npm install -D wrangler

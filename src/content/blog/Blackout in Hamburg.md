@@ -2,6 +2,8 @@
 title: Blackout in Hamburg
 description: My experience getting a blackout in Germany
 pubDate: 2026-11-12
+tags:
+  - personal
 ---
 
 Noone expected this, but I just experienced my first blackout in Germany. 

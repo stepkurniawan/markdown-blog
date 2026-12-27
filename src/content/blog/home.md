@@ -1,5 +1,5 @@
 # About me
-Hello, welcome to my blog. My name is Stephen. Chinese-Indonesian now living in Germany. Engineer turned AI engineer. 
+Hello, welcome to my blog. My name is Stephen Kurniawan. Chinese-Indonesian now living in Germany. Engineer turned AI engineer.
 
 I always have a side project or two, and I'd share them here, especially about the things that I learned during my projects. 
 
@@ -28,6 +28,30 @@ I always have a side project or two, and I'd share them here, especially about t
 - Brought the 3D printer product to market, establishing a new revenue stream.
 
 Start Up · Customer Relations · Robotics
+
+### Welcome Centre Student Tutor · Hochschule Rhein-Waal
+
+![Welcome Centre and Hochschule Rhein-Waal logo](./attachment/work-welcome-centre-logo.png) Kleve, Germany · Apr 2014 – Mar 2017
+
+- Worked with a multicultural team to help international students with the German language, local culture, and administrative procedures.
+- Organized events with a small team to bring students from different cultures together.
+- Provided information, advice, and feedback on issues students faced in their day-to-day lives.
+
+### Java Programmer Intern · Bruckmann Steuerungstechnik GmbH
+
+![Bruckmann Steuerungstechnik logo](./attachment/work-bruckmann-logo.png) Goch, Germany · Feb 2015 – Mar 2015
+
+- Researched Java programming and built familiarity with the language.
+- Identified a problem in the project and developed an algorithm to solve it.
+- Designed and implemented a Java program based on the algorithm.
+
+### Mechanical Engineering Apprentice · Kisters Stiftung
+
+Kleve, Germany · Feb 2015 – Mar 2015
+
+- Helped the instructor and colleagues communicate across German and English.
+- Received in-house training on the theory behind daily workshop tasks.
+- Completed a mini-tractor build that involved solving several mechanical challenges.
 
 ## Education
 
