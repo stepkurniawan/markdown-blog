@@ -16,7 +16,7 @@ const Content = home ? (await render(home)).Content : undefined;
 	</head>
 	<body>
 		<Header />
-		<main class="homepage">
+		<main>
 			{Content ? <Content /> : <h1>{SITE_TITLE}</h1>}
 		</main>
 		<Footer />

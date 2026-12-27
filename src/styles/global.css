@@ -72,15 +72,6 @@ h2 {
 	font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
 	line-height: 1.2;
 }
-.homepage h2#work-experience::before {
-	content: "";
-	display: inline-block;
-	width: 1em;
-	height: 1em;
-	margin-inline-end: 0.35em;
-	vertical-align: -0.125em;
-	background: url("/work-experience.svg") center / contain no-repeat;
-}
 h3 {
 	font-size: clamp(1.3125rem, 1.1875rem + 0.5vw, 1.5rem);
 }
