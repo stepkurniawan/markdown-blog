@@ -26,6 +26,7 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(scriptDir, '..');
 const postsRoot = path.join(websiteRoot, 'src', 'content', 'blog');
 const BLOG_URL_PREFIX = '/blog/';
+const UNPUBLISHED_NOTE_URL = '/unpublished-note/';
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg']);
 
 function slash(value) {
@@ -220,7 +221,8 @@ function parseLink(raw, current, index, noteByFile) {
   const target = noteName ? findTarget(noteName, current, index.notes, 'note') : current;
   if (!target) {
     const basename = path.posix.basename(noteName.replace(/\\/g, '/')).replace(/\.md$/i, '');
-    return (customText || headingName || basename).replace(/[!-/:-@[-`{-~]/g, '\\$&');
+    const label = markdownEscape(customText || headingName || basename);
+    return `[${label}](${UNPUBLISHED_NOTE_URL})`;
   }
   const targetText = noteByFile.get(target.file);
   const headings = collectHeadingIds(targetText);

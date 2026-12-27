@@ -18,7 +18,7 @@ The [blog](https://stephenkurniawan.com) is built with Astro. The Obsidian vault
 
 The vault's `.github/workflows/publish-blog.yml` uses `BLOG_REPO_TOKEN` to access this repository. It selects the Macmini runner when the runner is online and idle, and otherwise uses GitHub-hosted Ubuntu. The runner check uses `RUNNER_STATUS_TOKEN`.
 
-The workflow mirrors Markdown and supported images into `src/content/blog/`. Deleting a published file in the vault removes it from the site on the next sync. The workflow rejects symlinks and runs [the wikilink converter](scripts/convert-wikilinks.mjs) before comparing the result with the existing content. Links to notes outside the published folder appear as plain text on the site.
+The workflow mirrors Markdown and supported images into `src/content/blog/`. Deleting a published file in the vault removes it from the site on the next sync. The workflow rejects symlinks and runs [the wikilink converter](scripts/convert-wikilinks.mjs) before comparing the result with the existing content. Links to notes outside the published folder open the site’s 404 page.
 
 When the result changes, the workflow installs dependencies and builds the Astro site before pushing the generated content to `main`. Cloudflare builds the site and serves `dist/` as Worker assets, as configured in [wrangler.jsonc](wrangler.jsonc). If an update is missing, check the vault workflow run first, then check the Cloudflare deployment for the resulting commit.
 

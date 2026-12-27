@@ -1,0 +1,21 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Page not found" description="The requested page could not be found." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>404 — Page not found</h1>
+			<p>This page may be unpublished, moved, or removed.</p>
+			<a href="/blog/">Browse the blog</a>
+		</main>
+		<Footer />
+	</body>
+</html>
