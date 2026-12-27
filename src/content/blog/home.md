@@ -8,6 +8,8 @@ I always have a side project or two, and I'd share them here, especially about t
 
 ### Senior ML Engineer · Accenture GmbH
 
+![Accenture logo](./attachment/work-accenture-logo.png)
+
 - **Senior ML Engineer (1/2024 – 3/2026).** Led RAG architecture for a Swiss telecom customer's copilot for searching code and wiki documentation, selecting the vector store, embedding model, chunking strategy, and database.
 - Shipped FastAPI microservices on AWS for agentic RAG and text-to-SQL with Weaviate vector search, PostgreSQL, Docker, and GitLab CI/CD.
 - Built queue-based ingestion, document chunking, and hybrid search. Improved developer onboarding efficiency by 52% with a code-RAG agent and automation tooling integrated with Jira and GitLab APIs.
@@ -23,6 +25,8 @@ I always have a side project or two, and I'd share them here, especially about t
 
 ### Junior Project Manager · Teu2Tec GmbH
 
+![Teu2Tec logo](./attachment/work-teu2tec-logo.png)
+
 - Led development of a custom 3D printer (1 m x 1 m x 0.2 m) designed to use the company's rubber material.
 - Managed procurement, production planning, printing operations, quality control, and client deliveries.
 - Brought the 3D printer product to market, establishing a new revenue stream.
@@ -31,7 +35,9 @@ Start Up · Customer Relations · Robotics
 
 ### Welcome Centre Student Tutor · Hochschule Rhein-Waal
 
-![Welcome Centre and Hochschule Rhein-Waal logo](./attachment/work-welcome-centre-logo.png) Kleve, Germany · Apr 2014 – Mar 2017
+![Welcome Centre logo](./attachment/work-welcome-centre-logo.png)
+
+Kleve, Germany · Apr 2014 – Mar 2017
 
 - Worked with a multicultural team to help international students with the German language, local culture, and administrative procedures.
 - Organized events with a small team to bring students from different cultures together.
@@ -39,13 +45,17 @@ Start Up · Customer Relations · Robotics
 
 ### Java Programmer Intern · Bruckmann Steuerungstechnik GmbH
 
-![Bruckmann Steuerungstechnik logo](./attachment/work-bruckmann-logo.png) Goch, Germany · Feb 2015 – Mar 2015
+![Bruckmann Steuerungstechnik logo](./attachment/work-bruckmann-logo.png)
+
+Goch, Germany · Feb 2015 – Mar 2015
 
 - Researched Java programming and built familiarity with the language.
 - Identified a problem in the project and developed an algorithm to solve it.
 - Designed and implemented a Java program based on the algorithm.
 
 ### Mechanical Engineering Apprentice · Kisters Stiftung
+
+![Kisters Stiftung logo](./attachment/work-kisters-logo.jpg)
 
 Kleve, Germany · Feb 2015 – Mar 2015
 
