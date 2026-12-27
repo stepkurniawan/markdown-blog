@@ -181,7 +181,7 @@ function findTarget(query, current, candidates, type) {
     if (hasFolder) return exactPaths.some(p => key(p) === key(candidateName));
     return key(type === 'note' ? item.stem : item.name) === key(stripped);
   });
-  if (matches.length === 0) throw new Error(`${type} target not found in published content: [[${query}]]`);
+  if (matches.length === 0 && type === 'image') throw new Error(`${type} target not found in published content: [[${query}]]`);
   if (matches.length > 1) throw new Error(`Ambiguous ${type} target [[${query}]]: ${matches.map(x => x.relative).join(', ')}. Use a path.`);
   return matches[0];
 }
@@ -218,6 +218,10 @@ function parseLink(raw, current, index, noteByFile) {
     throw new Error(`Use an image embed ![[${noteName}]] instead: ${raw}`);
   }
   const target = noteName ? findTarget(noteName, current, index.notes, 'note') : current;
+  if (!target) {
+    const basename = path.posix.basename(noteName.replace(/\\/g, '/')).replace(/\.md$/i, '');
+    return (customText || headingName || basename).replace(/[!-/:-@[-`{-~]/g, '\\$&');
+  }
   const targetText = noteByFile.get(target.file);
   const headings = collectHeadingIds(targetText);
   let anchor = '';
